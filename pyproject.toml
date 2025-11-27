@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grid_calculator"
+version = "0.9"
+
+dependencies = [
+    # Web Framework & Server
+    "fastapi",
+    "uvicorn[standard]",
+    
+    # Data Validation & Settings
+    "pydantic",
+    "pydantic-settings",
+    
+    # Data Processing & Math - используем совместимые версии
+    "pandas",
+    "numpy",
+    
+    # Utils & Logging
+    "python-dotenv",
+    "loguru",
+    "requests",
+
+    # Testing
+    "pytest",
+    "httpx",
+]
+
+[tool.setuptools]
+packages = ["backend", "frontend"]
