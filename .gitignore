@@ -5,3 +5,12 @@
  env/
  venv/
 
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
