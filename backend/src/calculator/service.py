@@ -1,5 +1,6 @@
 from src.calculator.schemas import GridInput, GridOutput
-
+# TODO: нужно обработать деление на ноль
+# TODO: нужно обработать процент больше 100
 def calculate_grid_strategy(data: GridOutput) -> GridOutput:
     # все подсчитано для long
     # считает когда меня ликвидирует (при какой цене и на сколько должна опуститься цена)
@@ -17,7 +18,7 @@ def calculate_grid_strategy(data: GridOutput) -> GridOutput:
     orders_percent = [gap + i * grid_overlap_percent/(grid_count -1) for i in range(grid_count)]
 
 
-    deposit_x_percent = [dep*per for dep, per in zip(orders_val, orders_percent)].sum()
+    deposit_x_percent = sum([dep*per for dep, per in zip(orders_val, orders_percent)])
     twotimes_los_percent = 200/leverage+ deposit_x_percent/deposit
     liq_percent = twotimes_los_percent
     liq_price = current_price * (1 - liq_percent/100)
