@@ -1,41 +1,30 @@
-import pandas as pd
-import numpy as np
-from src.calculator.schemas import GridInput, GridOutput, OrderItem
+from src.calculator.schemas import GridInput, GridOutput
 
 def calculate_grid_strategy(data: GridOutput) -> GridOutput:
-    # шаг в процентах от текущей цены
-    steps = np.arange(1, data.grid_levels + 1) * data.grid_step_percent
+    # все подсчитано для long
+    # считает когда меня ликвидирует (при какой цене и на сколько должна опуститься цена)
 
-    #  цены для ордеров
-    prices = data.current_price * (1- steps/100)
+    current_price = data.current_price
+    deposit = data.deposit
+    grid_count = data.grid_count
+    grid_overlap_percent = data.grid_overlap_percent
+    gap = data.gap
+    martingale = data.martingale
+    leverage = data.leverage
 
-    # объем на ордер
-    amount_per_grid = data.deposit / data.grid_levels
+    first_order_deposit = deposit / (((1+martingale/100)**grid_count -1)*(100/martingale))
+    orders_val = [first_order_deposit * (1 + martingale/100)**i for i in range(grid_count)]
+    orders_percent = [gap + i * grid_overlap_percent/(grid_count -1) for i in range(grid_count)]
 
-    df = pd.DataFrame({
-        'price': prices,
-        'usdt_to_spend': amount_per_grid 
-    })
 
-    df['coins_bought'] = df['usdt_to_spend'] / df['price']
+    deposit_x_percent = [dep*per for dep, per in zip(orders_val, orders_percent)].sum()
+    twotimes_los_percent = 200/leverage+ deposit_x_percent/deposit
+    liq_percent = twotimes_los_percent
+    liq_price = current_price * (1 - liq_percent/100)
 
-    total_coins = df['coins_bought'].sum()
-    total_spent = df['usdt_to_spend'].sum()
-    avg_price = total_spent / total_coins if total_coins > 0 else 0
-
-    # формирование списка ордеров
-    orders_list = []
-    for i, row in df.iterrows():
-        orders_list.append(OrderItem(
-            level = i+1,
-            buy_price=round(row['price'],2),
-            spent_usdt=round(row['usdt_to_spend'], 2),
-            bought_amount=round(row['coins_bought'], 6)
-        ))
-    
     return GridOutput(
-        orders = orders_list,
-        total_invested=round(total_spent,2),
-        total_bought_amount=round(total_coins, 6),
-        average_entry_price=round(avg_price,2)
+        liq_price=round(liq_price,6),
+        liq_percent=round(liq_percent,2)
     )
+
+
