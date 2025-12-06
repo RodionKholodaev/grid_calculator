@@ -13,13 +13,13 @@ form.addEventListener('submit', async (e) => {
     
     // Собираем данные из формы
     const formData = {
-        current_price: parseFloat(document.getElementById('current_price').value),
-        deposit: parseFloat(document.getElementById('deposit').value),
-        grid_count: parseInt(document.getElementById('grid_count').value),
-        grid_overlap_percent: parseFloat(document.getElementById('grid_overlap_percent').value),
-        gap: parseFloat(document.getElementById('gap').value),
-        martingale: parseFloat(document.getElementById('martingale').value),
-        leverage: parseFloat(document.getElementById('leverage').value)
+        current_price: parseFloat(document.getElementById('current_price').value.replace(',', '.')),
+        deposit: parseFloat(document.getElementById('deposit').value.replace(',', '.')),
+        grid_count: parseInt(document.getElementById('grid_count').value.replace(',', '.')),
+        grid_overlap_percent: parseFloat(document.getElementById('grid_overlap_percent').value.replace(',', '.')),
+        gap: parseFloat(document.getElementById('gap').value.replace(',', '.')),
+        martingale: parseFloat(document.getElementById('martingale').value.replace(',', '.')),
+        leverage: parseFloat(document.getElementById('leverage').value.replace(',', '.'))
     };
     
     try {
