@@ -20,3 +20,6 @@ grid_calculator.egg-info
 schemas.cpython-313.pyc
 service.cpython-313.pyc
 main.cpython-313.pyc
+
+*.log
+*.pyc

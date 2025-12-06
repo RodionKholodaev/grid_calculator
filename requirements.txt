@@ -1,0 +1,23 @@
+
+# Web Framework & Server
+fastapi
+uvicorn[standard]
+
+# Data Validation & Settings
+pydantic
+pydantic-settings
+
+# Data Processing & Math
+pandas
+numpy
+
+# Utils & Logging
+python-dotenv
+loguru
+requests
+
+# Testing
+pytest
+httpx
+
+

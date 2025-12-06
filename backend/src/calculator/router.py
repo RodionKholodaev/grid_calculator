@@ -7,7 +7,7 @@ router = APIRouter( # этот класс позволяет объединят�
     tags=["Calculator"] # теги для документации Swagger
 )
 
-@router.post("/calculate", response_model = GridOutput)
+@router.post("/", response_model = GridOutput)
 def calculate_grid(params: GridInput):
     # ручка для расчета сетки, принимает JSON, возвращает план ордеров
     try:

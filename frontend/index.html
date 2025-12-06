@@ -1,12 +1,74 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grid Calculator</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Grid Calculator</h1>
+            <p class="subtitle">Калькулятор ликвидации сетки ордеров</p>
+            
+            <form id="calculator-form">
+                <div class="form-group">
+                    <label for="current_price">Текущая цена актива ($)</label>
+                    <input type="number" id="current_price" step="0.01" min="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deposit">Депозит (USDT)</label>
+                    <input type="number" id="deposit" step="0.01" min="0.01" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="grid_count">Количество ордеров</label>
+                        <input type="number" id="grid_count" min="2" max="50" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leverage">Плечо (x)</label>
+                        <input type="number" id="leverage" step="0.1" min="0.1" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="grid_overlap_percent">Покрытие сетки (%)</label>
+                    <input type="number" id="grid_overlap_percent" step="0.1" min="0.1" max="50" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gap">Гэп от текущей цены (%)</label>
+                    <input type="number" id="gap" step="0.1" min="0" max="20" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="martingale">Коэффициент мартингейла (%)</label>
+                    <input type="number" id="martingale" step="0.1" required>
+                </div>
+                
+                <button type="submit" class="btn" id="calc-btn">Рассчитать</button>
+            </form>
+            
+            <div class="results hidden" id="results">
+                <h3>Результаты</h3>
+                <div class="result-item">
+                    <span class="label">Цена ликвидации:</span>
+                    <span class="value" id="liq-price">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Процент до ликвидации:</span>
+                    <span class="value" id="liq-percent">-</span>
+                </div>
+            </div>
+            
+            <div class="status" id="status"></div>
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
 </html>

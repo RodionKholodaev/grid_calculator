@@ -11,7 +11,6 @@ class GridInput(BaseModel):
     martingale : float = Field(..., description = "коэффициент мартингейла (в процентах)")
     leverage : PositiveFloat = Field(..., description = "кредитное плечо")
 
-# выходные данные
 
 
 

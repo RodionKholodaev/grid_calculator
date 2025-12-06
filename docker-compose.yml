@@ -1,0 +1,13 @@
+services:
+  gridflow:
+    build: .
+    container_name: gridflow_calculator
+    ports:
+      - "80:80"
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
